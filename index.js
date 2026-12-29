@@ -17,4 +17,18 @@ function afficherTaches(liste) {
   console.log(`\nTâches restantes : ${restantes} sur ${liste.length}`);
 }
 
-afficherTaches(taches);
+function supprimerTache(liste, id) {
+  const index = liste.findIndex((tache) => tache.id === id);
+  if (index === -1) {
+    console.log(`Aucune tâche avec l'id ${id}.`);
+    return false;
+  }
+  liste.splice(index, 1);
+  return true;
+}
+
+if (require.main === module) {
+  afficherTaches(taches);
+}
+
+module.exports = { taches, afficherTaches, supprimerTache };
